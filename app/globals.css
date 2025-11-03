@@ -1,0 +1,12 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { --bg:#0b1220; --card:#121a2b; --text:#f2f6ff; }
+html, body { background:var(--bg); color:var(--text); }
+.container { @apply mx-auto max-w-5xl px-4; }
+.card { @apply bg-[var(--card)] rounded-2xl p-6 shadow-xl; }
+.btn { @apply rounded-xl px-4 py-2 font-medium transition hover:opacity-90; }
+.btn-primary { @apply btn bg-brand-600; }
+.btn-outline { @apply btn border border-brand-600 text-brand-200; }
+.navlink { @apply px-3 py-2 rounded-xl hover:bg-brand-900/40; }

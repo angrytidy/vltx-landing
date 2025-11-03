@@ -1,0 +1,71 @@
+[
+  {
+    "type": "function",
+    "name": "schedules",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "b",
+        "type": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "type": "uint128",
+        "name": "total"
+      },
+      {
+        "type": "uint128",
+        "name": "released"
+      },
+      {
+        "type": "uint64",
+        "name": "start"
+      },
+      {
+        "type": "uint64",
+        "name": "cliff"
+      },
+      {
+        "type": "uint64",
+        "name": "duration"
+      },
+      {
+        "type": "bool",
+        "name": "revocable"
+      },
+      {
+        "type": "bool",
+        "name": "revoked"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "releasable",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "b",
+        "type": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "release",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "to",
+        "type": "address"
+      }
+    ],
+    "outputs": []
+  }
+]
