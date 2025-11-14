@@ -6,20 +6,17 @@ import * as THREE from "three";
 import { useMemo, useRef } from "react";
 
 function HexLogo() {
-    // ---- Tunables
     const outerR = 1.2;
     const ringT = 0.18;
     const depth = 0.22;
     const hubR = 0.14;
     const spokeW = 0.07;
-    const rimGap = 0.22;                  // how far from ring the spokes stop
+    const rimGap = 0.22;
     const colorMain = "#5a96ff";
     const colorFill = "#2e6fff";
 
-    // length from hub edge outward, stopping before ring
     const spokeLen = outerR - ringT - rimGap;
 
-    // Hex ring geometry
     const ringGeom = useMemo(() => {
         const hex = (r: number) => {
             const pts: THREE.Vector2[] = [];
@@ -53,38 +50,31 @@ function HexLogo() {
 
     const g = useRef<THREE.Group>(null!);
 
-    // Motion
     useFrame(({ clock }) => {
         const t = clock.getElapsedTime();
         if (g.current) {
-            g.current.rotation.z = Math.PI / 6 + Math.sin(t * 0.45) * 0.18;
-            g.current.rotation.x = Math.sin(t * 0.25) * 0.08;
+            g.current.rotation.z = Math.PI / 6 + Math.sin(t * 1.1) * 0.18;
+            g.current.rotation.x = Math.sin(t * 0.5) * 0.08;
         }
         ringMat.current.emissiveIntensity = 0.2 + Math.sin(t * 1.2) * 0.06;
         spokeMat.current.emissiveIntensity = 0.26 + Math.sin(t * 1.0) * 0.07;
     });
 
-    // === Two spokes only ===
-    // Angles in degrees relative to +X axis, AFTER we rotate group by PI/6 to make the hex flat-top.
-    // 30° and 150° give the “V” arms; adjust a bit if you want them tighter/wider.
     const anglesDeg = [30, 150];
 
     return (
         <group ref={g} rotation={[0, 0, Math.PI / 6]}>
-            {/* Hex ring */}
             <mesh geometry={ringGeom} material={ringMat.current} castShadow receiveShadow />
 
-            {/* Center hub */}
             <mesh position={[0, 0, depth * 0.02]} material={spokeMat.current} castShadow>
                 <cylinderGeometry args={[hubR, hubR, depth * 0.6, 48]} />
             </mesh>
 
-            {/* Two spokes (no bottom leg) */}
             {anglesDeg.map((deg, i) => {
                 const a = (deg * Math.PI) / 180;
                 const half = spokeLen / 2;
-                const startFromHub = hubR;                 // start exactly at hub edge
-                const centerOffset = startFromHub + half;  // box is centered along its length
+                const startFromHub = hubR;
+                const centerOffset = startFromHub + half;
                 const x = Math.cos(a) * centerOffset;
                 const y = Math.sin(a) * centerOffset;
                 return (

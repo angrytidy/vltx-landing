@@ -1,4 +1,15 @@
+"use client";
+
+import { useState } from "react";
 import HeroSection from "@/components/HeroCanvas";
+import {
+    VestingChart3D,
+    VESTING_SEGMENTS,
+    type SegmentId,
+} from "@/components/VestingChart3D";
+import Link from "next/link";
+
+
 
 export function OverviewSection() {
     return (
@@ -21,21 +32,25 @@ export function OverviewSection() {
                         — real value, securely stored and transparently managed!
                     </p>
 
-                    <div className="mt-16">
-                        <button
-                            className="
-                inline-flex items-center justify-center
-                rounded-full px-7 py-2.5 text-sm font-semibold
-                bg-gradient-to-r from-blue-500 to-sky-400
-                text-white shadow-[0_0_25px_rgba(56,189,248,0.45)]
-                hover:shadow-[0_0_40px_rgba(56,189,248,0.75)]
-                hover:from-blue-400 hover:to-sky-300
-                transition-all duration-200
-                border border-white/10
-              "
-                        >
-                            Read More
+                    <div className="mt-16" >
+                        <button>
+                            <Link
+                                href="/about"
+                                className="
+          inline-flex items-center justify-center
+          rounded-full px-7 py-2.5 text-sm font-semibold
+          bg-gradient-to-r from-blue-500 to-sky-400
+          text-white shadow-[0_0_25px_rgba(56,189,248,0.45)]
+          hover:shadow-[0_0_40px_rgba(56,189,248,0.75)]
+          hover:from-blue-400 hover:to-sky-300
+          transition-all duration-200
+          border border-white/10
+        "
+                            >
+                                Read More
+                            </Link>
                         </button>
+
                     </div>
                 </div>
 
@@ -131,8 +146,11 @@ export function WhySection() {
     );
 }
 
-
 export function TokenomicsSection() {
+    const [active, setActive] = useState<SegmentId>("locked");
+    const activeSeg =
+        VESTING_SEGMENTS.find((s) => s.id === active) ?? VESTING_SEGMENTS[0];
+
     return (
         <section className="card space-y-6">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
@@ -175,50 +193,58 @@ export function TokenomicsSection() {
                         Presale Platform
                     </div>
                     <div className="mt-1 text-lg font-semibold">GemPad</div>
-                    <div className="mt-1 text-xs text-sky-400">
-                        Whitelist-only access
-                    </div>
+                    <div className="mt-1 text-xs text-sky-400">Whitelist-only access</div>
                 </div>
             </div>
 
-            {/* Distribution highlights */}
+            {/* Vesting highlights with 3D chart */}
             <div>
                 <h3 className="mb-3 text-sm font-semibold text-slate-200">
                     Vesting Highlights
                 </h3>
-                <div className="grid gap-4 text-sm md:grid-cols-2">
-                    {/* Team */}
-                    <div className="rounded-xl bg-slate-950/70 border border-slate-800/90 p-4">
-                        <div className="flex items-baseline justify-between">
-                            <div className="text-[0.7rem] uppercase tracking-wide text-slate-400">
-                                Team
-                            </div>
-                            <div className="text-base font-semibold text-sky-400">7%</div>
-                        </div>
-                        <p className="mt-1 text-xs opacity-80">
-                            7 months of linear unlock to align incentives
-                            with long-term project delivery.
-                        </p>
-                        <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
-                            <div className="h-full w-[7%] bg-gradient-to-r from-sky-400 to-cyan-300" />
-                        </div>
-                    </div>
 
-                    {/* Advisors & Marketing */}
-                    <div className="rounded-xl bg-slate-950/70 border border-slate-800/90 p-4">
-                        <div className="flex items-baseline justify-between">
-                            <div className="text-[0.7rem] uppercase tracking-wide text-slate-400">
-                                Advisors &amp; Marketing
-                            </div>
-                            <div className="text-base font-semibold text-sky-400">33%</div>
-                        </div>
-                        <p className="mt-1 text-xs opacity-80">
-                            3-month cliff, followed by 18 months of linear release to support
-                            sustainable growth, partnerships, and ongoing promotion.
-                        </p>
-                        <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
-                            <div className="h-full w-[33%] bg-gradient-to-r from-indigo-400 via-sky-400 to-cyan-300" />
-                        </div>
+                <div className="grid gap-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.2fr)] items-center">
+                    {/* 3D pie (no ring) */}
+                    <VestingChart3D active={active} onChangeActive={setActive} />
+
+                    {/* legend cards */}
+                    <div className="space-y-3 text-xs sm:text-sm">
+                        {VESTING_SEGMENTS.map((seg) => {
+                            const isActive = seg.id === active;
+                            return (
+                                <button
+                                    key={seg.id}
+                                    type="button"
+                                    onClick={() => setActive(seg.id)}
+                                    className={`flex w-full items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-left transition-all
+                    ${isActive
+                                            ? "border-sky-400/70 bg-slate-950/90 shadow-[0_0_25px_rgba(56,189,248,0.45)]"
+                                            : "border-slate-800/90 bg-slate-950/70 hover:border-slate-700/90 hover:bg-slate-900/70"
+                                        }`}
+                                >
+                                    <div className="flex items-start gap-2">
+                                        <span
+                                            className="mt-1 h-2.5 w-2.5 rounded-full"
+                                            style={{ backgroundColor: seg.color }}
+                                        />
+                                        <div>
+                                            <div className="text-[0.7rem] uppercase tracking-wide text-slate-400">
+                                                {seg.label}
+                                            </div>
+                                            <p className="mt-0.5 text-[0.7rem] opacity-75">
+                                                {seg.description}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <span
+                                        className="text-sm font-semibold"
+                                        style={{ color: seg.color }}
+                                    >
+                                        {seg.value}%
+                                    </span>
+                                </button>
+                            );
+                        })}
                     </div>
                 </div>
             </div>
@@ -230,7 +256,6 @@ export function TokenomicsSection() {
         </section>
     );
 }
-
 
 export function RoadmapSection() {
     return (
@@ -294,7 +319,6 @@ export function RoadmapSection() {
         </section>
     );
 }
-
 
 export function TrustSection() {
     return (
@@ -399,7 +423,6 @@ export function TrustSection() {
         </section>
     );
 }
-
 
 export function CTASection() {
     return (
@@ -549,7 +572,6 @@ export function FAQSection() {
         </section>
     );
 }
-
 
 export function FooterSection() {
     return (

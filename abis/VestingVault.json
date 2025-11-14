@@ -1,6 +1,42 @@
 [
   {
     "type": "function",
+    "name": "token",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "TEAM_ADDR",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "MKT_ADDR",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "type": "function",
     "name": "schedules",
     "stateMutability": "view",
     "inputs": [
@@ -11,38 +47,38 @@
     ],
     "outputs": [
       {
-        "type": "uint128",
-        "name": "total"
+        "name": "total",
+        "type": "uint128"
       },
       {
-        "type": "uint128",
-        "name": "released"
+        "name": "released",
+        "type": "uint128"
       },
       {
-        "type": "uint64",
-        "name": "start"
+        "name": "start",
+        "type": "uint64"
       },
       {
-        "type": "uint64",
-        "name": "cliff"
+        "name": "cliff",
+        "type": "uint64"
       },
       {
-        "type": "uint64",
-        "name": "duration"
+        "name": "duration",
+        "type": "uint64"
       },
       {
-        "type": "bool",
-        "name": "revocable"
+        "name": "revocable",
+        "type": "bool"
       },
       {
-        "type": "bool",
-        "name": "revoked"
+        "name": "revoked",
+        "type": "bool"
       }
     ]
   },
   {
     "type": "function",
-    "name": "releasable",
+    "name": "roleOf",
     "stateMutability": "view",
     "inputs": [
       {
@@ -52,9 +88,166 @@
     ],
     "outputs": [
       {
+        "name": "",
+        "type": "uint8"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "beneficiaries",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "i",
+        "type": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "getBeneficiaryCount",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
         "type": "uint256"
       }
     ]
+  },
+  {
+    "type": "function",
+    "name": "getBeneficiaryAt",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "i",
+        "type": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "scheduleOf",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "beneficiary",
+        "type": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "total",
+        "type": "uint128"
+      },
+      {
+        "name": "released",
+        "type": "uint128"
+      },
+      {
+        "name": "start",
+        "type": "uint64"
+      },
+      {
+        "name": "cliff",
+        "type": "uint64"
+      },
+      {
+        "name": "duration",
+        "type": "uint64"
+      },
+      {
+        "name": "revocable",
+        "type": "bool"
+      },
+      {
+        "name": "revoked",
+        "type": "bool"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "claimable",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "beneficiary",
+        "type": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "createSchedule",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "beneficiary",
+        "type": "address"
+      },
+      {
+        "name": "total",
+        "type": "uint256"
+      },
+      {
+        "name": "start",
+        "type": "uint64"
+      },
+      {
+        "name": "cliff",
+        "type": "uint64"
+      },
+      {
+        "name": "duration",
+        "type": "uint64"
+      },
+      {
+        "name": "revocable",
+        "type": "bool"
+      },
+      {
+        "name": "role",
+        "type": "uint8"
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "increaseSchedule",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "beneficiary",
+        "type": "address"
+      },
+      {
+        "name": "addAmount",
+        "type": "uint256"
+      }
+    ],
+    "outputs": []
   },
   {
     "type": "function",
@@ -62,10 +255,183 @@
     "stateMutability": "nonpayable",
     "inputs": [
       {
-        "name": "to",
+        "name": "beneficiary",
         "type": "address"
       }
     ],
     "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "releaseFor",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "beneficiary",
+        "type": "address"
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "revoke",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "beneficiary",
+        "type": "address"
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "setupTeamSevenMonthlyTranches",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "firstMonth2Amount",
+        "type": "uint256"
+      },
+      {
+        "name": "TGE",
+        "type": "uint64"
+      },
+      {
+        "name": "beneficiary",
+        "type": "address"
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "setupMarketingStream",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "total",
+        "type": "uint256"
+      },
+      {
+        "name": "startCliff",
+        "type": "uint64"
+      },
+      {
+        "name": "durationSeconds",
+        "type": "uint64"
+      },
+      {
+        "name": "beneficiary",
+        "type": "address"
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "owner",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "ScheduleCreated",
+    "inputs": [
+      {
+        "name": "beneficiary",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "total",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "start",
+        "type": "uint64",
+        "indexed": false
+      },
+      {
+        "name": "cliff",
+        "type": "uint64",
+        "indexed": false
+      },
+      {
+        "name": "duration",
+        "type": "uint64",
+        "indexed": false
+      },
+      {
+        "name": "revocable",
+        "type": "bool",
+        "indexed": false
+      },
+      {
+        "name": "role",
+        "type": "uint8",
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "TokensReleased",
+    "inputs": [
+      {
+        "name": "beneficiary",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ScheduleRevoked",
+    "inputs": [
+      {
+        "name": "beneficiary",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "unvestedReturned",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ScheduleIncreased",
+    "inputs": [
+      {
+        "name": "beneficiary",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "addAmount",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "anonymous": false
   }
 ]

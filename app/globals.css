@@ -1,12 +1,82 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-:root { --bg:#0b1220; --card:#121a2b; --text:#f2f6ff; }
-html, body { background:var(--bg); color:var(--text); }
-.container { @apply mx-auto max-w-5xl px-4; }
-.card { @apply bg-[var(--card)] rounded-2xl p-6 shadow-xl; }
-.btn { @apply rounded-xl px-4 py-2 font-medium transition hover:opacity-90; }
-.btn-primary { @apply btn bg-brand-600; }
-.btn-outline { @apply btn border border-brand-600 text-brand-200; }
-.navlink { @apply px-3 py-2 rounded-xl hover:bg-brand-900/40; }
+
+:root {
+    --bg: #0b1220;
+    --card: #121a2b;
+    --text: #f2f6ff;
+}
+
+html,
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.container {
+    @apply mx-auto max-w-5xl px-4;
+}
+
+.card {
+    @apply bg-[var(--card)] rounded-2xl p-6 shadow-xl;
+}
+
+.btn {
+    @apply rounded-xl px-4 py-2 font-medium transition hover:opacity-90;
+}
+
+.btn-primary {
+    @apply btn bg-brand-600;
+}
+
+.btn-outline {
+    @apply btn border border-brand-600 text-brand-200;
+}
+
+.navlink {
+    @apply px-3 py-2 rounded-xl hover:bg-brand-900/40;
+}
+
+
+
+@keyframes blob {
+
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    33% {
+        transform: translate3d(40px, -30px, 0) scale(1.08);
+    }
+
+    66% {
+        transform: translate3d(-30px, 20px, 0) scale(0.96);
+    }
+}
+
+.animate-blob {
+    animation: blob 24s ease-in-out infinite;
+}
+
+.animation-delay-2000 {
+    animation-delay: 2s;
+}
+
+
+@keyframes pieFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.animate-pie-float {
+    animation: pieFloat 5s ease-in-out infinite;
+}
