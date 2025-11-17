@@ -20,7 +20,6 @@ export default function Page() {
       <TrustSection />
       <CTASection />
       <FAQSection />
-      <FooterSection />
     </div>
   );
 }

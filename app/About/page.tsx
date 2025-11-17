@@ -1,287 +1,378 @@
-// app/About/page.tsx
+// app/about/page.tsx
+import React from "react";
+
+const sections = [
+    { id: "intro", label: "1. Introduction to VAULTEX (VLTX)" },
+    { id: "why-we-exist", label: "2. Why We Exist" },
+    { id: "what-vltx-is", label: "3. What VLTX Is" },
+    { id: "problems", label: "4. The Problems We Design For" },
+    { id: "principles", label: "5. Core Design Principles" },
+    { id: "who-for", label: "6. Who VLTX Is For" },
+    { id: "lifecycle", label: "7. How VLTX Evolves Over Time" },
+    { id: "stance", label: "8. What VAULTEX Stands For" },
+];
 
 export default function AboutPage() {
     return (
-        <main className="min-h-[70vh] px-4 py-10 flex justify-center">
-            <div className="w-full max-w-6xl space-y-10">
-                {/* ───────────────── Hero / Top Summary ───────────────── */}
-                <section className="card relative overflow-hidden">
-                    <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_120%_at_0%_0%,rgba(56,189,248,0.20),transparent),radial-gradient(80%_120%_at_100%_0%,rgba(79,70,229,0.18),transparent)]" />
-                    <div className="relative space-y-6">
-                        <div className="flex flex-wrap items-center justify-between gap-3">
-                            <h1 className="text-2xl md:text-3xl font-bold">About VAULTEX</h1>
+        <div className="min-h-screen text-slate-100 pt-12">
+            {/* Main docs layout */}
+            <div className="mx-auto max-w-6xl px-4 lg:px-0 py-10 lg:py-14 flex gap-6 lg:gap-10">
+                {/* Sidebar */}
+                <aside className="hidden md:block w-64 shrink-0">
+                    <div className="rounded-2xl bg-[#050811] border border-slate-800/80 px-6 py-6 sticky top-24">
+                        <div className="text-[11px] font-semibold tracking-[0.2em] text-amber-400 uppercase mb-4">
+                            Documentation
+                        </div>
+                        <nav className="space-y-2 text-sm">
+                            {sections.map((s) => (
+                                <a
+                                    key={s.id}
+                                    href={`#${s.id}`}
+                                    className="group block rounded-md px-2 py-1.5 text-slate-300 hover:text-amber-300 hover:bg-slate-900/70 transition-colors"
+                                >
+                                    <span className="border-l border-slate-700/50 group-hover:border-amber-400 pl-2">
+                                        {s.label}
+                                    </span>
+                                </a>
+                            ))}
+                        </nav>
+                    </div>
+                </aside>
 
-                            <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/40 bg-sky-500/10 px-3 py-1 text-[0.7rem] font-medium tracking-wide text-sky-300">
-                                <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                                Engineered for Safety · BSC · BEP-20
+                {/* Content */}
+                <main className="flex-1">
+                    {/* Section header card */}
+                    <div className="rounded-2xl border border-slate-800/80 bg-[#050811] shadow-[0_18px_60px_rgba(0,0,0,0.7)] overflow-hidden">
+                        {/* Top badge row */}
+                        <div className="border-b border-slate-800/80 px-6 md:px-8 py-4 flex items-center justify-between gap-3 bg-gradient-to-r from-[#050811] to-[#050b18]">
+                            <div className="flex items-center gap-3">
+                                <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-500 flex items-center justify-center text-black font-semibold text-lg shadow-[0_0_20px_rgba(250,204,21,0.35)]">
+                                    V
+                                </div>
+                                <div>
+                                    <div className="text-[11px] uppercase tracking-[0.24em] text-amber-300">
+                                        Vaultex Protocol
+                                    </div>
+                                    <div className="text-xs text-slate-400">
+                                        Documentation · Token Economics &amp; Governance
+                                    </div>
+                                </div>
                             </div>
+
+                            <button className="hidden sm:inline-flex items-center gap-2 rounded-full border border-slate-700/80 bg-slate-900/70 px-3 py-1.5 text-[11px] text-slate-300 hover:border-amber-400 hover:text-amber-200 transition-colors">
+                                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-slate-800/90 text-[10px]">
+                                    ⌘K
+                                </span>
+                                Search docs
+                            </button>
                         </div>
 
-                        <div className="grid gap-6 md:grid-cols-[1.1fr_0.9fr]">
-                            <div className="space-y-4 text-sm">
-                                <p className="opacity-85">
-                                    <span className="font-semibold text-sky-200">VAULTEX (VLTX)</span> is a
-                                    compliance-aligned digital asset on Binance Smart Chain built for{" "}
-                                    <span className="text-sky-300 font-medium">long-term credibility</span>:
-                                    0% fees at launch, audit & KYC verification, predictable vesting, and
-                                    liquidity locked for 14 months. We’ve removed opaque token mechanics and
-                                    replaced them with simple, auditable rules investors can verify on-chain.
+                        {/* Body */}
+                        <article className="px-6 md:px-10 py-8 md:py-10 leading-relaxed space-y-10">
+                            {/* 1. Intro */}
+                            <section id="intro" className="scroll-mt-28 space-y-4">
+                                <p className="text-[11px] font-semibold tracking-[0.22em] text-amber-400 uppercase">
+                                    1. Ark DeFAI → Vaultex Adaptation
                                 </p>
-                                <p className="opacity-85">
-                                    Our philosophy is straightforward: protect price discovery, reduce abuse
-                                    vectors, and publish everything investors need to make informed decisions.
-                                    VAULTEX emphasizes transparent unlock schedules, governance-ready controls,
-                                    and public on-chain registries over hype.
+                                <h1 className="text-3xl md:text-[2.1rem] font-semibold text-slate-50">
+                                    Introduction to VAULTEX (VLTX)
+                                </h1>
+                                <p className="text-slate-300 italic">
+                                    “When we try to tame chaos in markets, we discover the real
+                                    problem isn’t code or charts. It’s incentives, fear, and
+                                    trust.”
                                 </p>
+                                <p className="text-slate-300">
+                                    For more than a decade, crypto has moved in cycles of euphoria
+                                    and collapse. Tokens launch with no protection. Sniper bots
+                                    farm human liquidity. Owners silently hold god-mode keys.
+                                    Retail enters last and exits first.
+                                </p>
+                                <p className="text-slate-300">
+                                    DeFi gave us permissionless money, but not{" "}
+                                    <span className="font-semibold text-amber-300">
+                                        permissionless fairness
+                                    </span>
+                                    .
+                                </p>
+                                <p className="text-slate-300">
+                                    VAULTEX (VLTX) is our answer: a token engineered around one
+                                    simple idea —{" "}
+                                    <span className="font-semibold">
+                                        protect the people who use it
+                                    </span>
+                                    .
+                                </p>
+                            </section>
 
-                                {/* Trust badges */}
-                                <div className="flex flex-wrap gap-2">
-                                    <div className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[0.7rem] text-emerald-300">
-                                        14-Month Liquidity Lock
+                            {/* 2. Why We Exist */}
+                            <section id="why-we-exist" className="scroll-mt-28 space-y-4">
+                                <h2 className="text-2xl font-semibold text-slate-50">
+                                    2. Why We Exist
+                                </h2>
+                                <p className="text-slate-300">
+                                    We’re building VLTX because three things are broken:
+                                </p>
+                                <ul className="list-disc list-inside text-slate-300 space-y-2">
+                                    <li>
+                                        <span className="font-semibold">
+                                            Launches are rigged against humans.
+                                        </span>{" "}
+                                        Sniper bots and MEV eat most early upside. Retail gets
+                                        volatility, not opportunity.
+                                    </li>
+                                    <li>
+                                        <span className="font-semibold">
+                                            Security is always “later”.
+                                        </span>{" "}
+                                        Timelocks, multisigs, and vesting are patched on as an
+                                        afterthought — or not at all.
+                                    </li>
+                                    <li>
+                                        <span className="font-semibold">
+                                            Trust is still off-chain.
+                                        </span>{" "}
+                                        You don’t know how a team will behave; you only hope. We
+                                        want more of that promise enforced{" "}
+                                        <span className="italic">by code</span>, not personality.
+                                    </li>
+                                </ul>
+                                <p className="text-slate-300">
+                                    VLTX is designed to launch with{" "}
+                                    <span className="font-semibold">guardrails</span>, make owner
+                                    powers <span className="font-semibold">transparent</span> and{" "}
+                                    <span className="font-semibold">lockable</span>, and align
+                                    long-term holders with clean, on-chain vesting.
+                                </p>
+                            </section>
+
+                            {/* 3. What VLTX Is */}
+                            <section id="what-vltx-is" className="scroll-mt-28 space-y-4">
+                                <h2 className="text-2xl font-semibold text-slate-50">
+                                    3. What VLTX Is
+                                </h2>
+                                <p className="text-slate-300">
+                                    VLTX is the native token of the{" "}
+                                    <span className="font-semibold">VAULTEX ecosystem</span> — a
+                                    security-first DeFi stack focused on guarded launches,
+                                    transparent tokenomics, and verifiable vesting.
+                                </p>
+                                <div className="grid gap-4 md:grid-cols-2">
+                                    <div className="rounded-xl border border-slate-800/80 bg-slate-950/70 p-4">
+                                        <h3 className="text-sm font-semibold text-amber-300 mb-1">
+                                            Token Layer
+                                        </h3>
+                                        <ul className="text-sm text-slate-300 space-y-1.5">
+                                            <li>Standard ERC-20 compatible token.</li>
+                                            <li>No hidden mints, rebases, or reflections.</li>
+                                            <li>0 / 0 trading fee at TGE.</li>
+                                        </ul>
                                     </div>
-                                    <div className="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-[0.7rem] text-indigo-300">
-                                        Audit + Team KYC
+                                    <div className="rounded-xl border border-slate-800/80 bg-slate-950/70 p-4">
+                                        <h3 className="text-sm font-semibold text-amber-300 mb-1">
+                                            Control Layer
+                                        </h3>
+                                        <ul className="text-sm text-slate-300 space-y-1.5">
+                                            <li>Guarded launch: max-tx, max-wallet, cooldown, snipers.</li>
+                                            <li>On-chain VestingVault for team &amp; marketing.</li>
+                                            <li>Owner powers that can be permanently locked.</li>
+                                        </ul>
                                     </div>
-                                    <div className="rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-[0.7rem] text-sky-300">
-                                        0% Fees at TGE
-                                    </div>
-                                    <div className="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[0.7rem] text-amber-300">
-                                        Governance-Ready
-                                    </div>
                                 </div>
-                            </div>
+                            </section>
 
-                            {/* KPI snapshot */}
-                            <div className="grid gap-3 sm:grid-cols-2">
-                                <div className="rounded-xl bg-slate-950/75 border border-slate-800/80 p-4">
-                                    <div className="text-[0.68rem] uppercase tracking-wide text-slate-400">Total Supply</div>
-                                    <div className="mt-1 text-2xl font-semibold">1,000,000,000</div>
-                                    <p className="mt-1 text-xs opacity-75">Fixed supply · 18 decimals</p>
-                                </div>
-                                <div className="rounded-xl bg-slate-950/75 border border-slate-800/80 p-4">
-                                    <div className="text-[0.68rem] uppercase tracking-wide text-slate-400">Listing Price (TGE)</div>
-                                    <div className="mt-1 text-2xl font-semibold">$0.026</div>
-                                    <p className="mt-1 text-xs opacity-75">1 USDT = 38 VLTX at TGE</p>
-                                </div>
-                                <div className="rounded-xl bg-slate-950/75 border border-slate-800/80 p-4">
-                                    <div className="text-[0.68rem] uppercase tracking-wide text-slate-400">Presale Price</div>
-                                    <div className="mt-1 text-2xl font-semibold">$0.025</div>
-                                    <p className="mt-1 text-xs opacity-75">1 USDT = 40 VLTX · ~5.26% advantage</p>
-                                </div>
-                                <div className="rounded-xl bg-slate-950/75 border border-slate-800/80 p-4">
-                                    <div className="text-[0.68rem] uppercase tracking-wide text-slate-400">Liquidity Lock</div>
-                                    <div className="mt-1 text-2xl font-semibold">14 Months</div>
-                                    <p className="mt-1 text-xs opacity-75">GemPad Locker · On-chain proof</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+                            {/* 4. Problems */}
+                            <section id="problems" className="scroll-mt-28 space-y-5">
+                                <h2 className="text-2xl font-semibold text-slate-50">
+                                    4. The Problems We Design For
+                                </h2>
 
-                {/* ───────────────── Highlight Metrics ───────────────── */}
-                <section className="grid gap-4 text-sm md:grid-cols-3">
-                    <div className="card relative overflow-hidden">
-                        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_90%_at_0%_0%,rgba(56,189,248,0.18),transparent)]" />
-                        <div className="relative space-y-2">
-                            <h2 className="text-base font-semibold">Compliance-Aligned Design</h2>
-                            <p className="opacity-80">
-                                KYC registry and optional whitelist mode. Large claims can be gated by
-                                on-chain approval to meet AML expectations and improve CEX readiness.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="card relative overflow-hidden">
-                        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_90%_at_100%_0%,rgba(79,70,229,0.2),transparent)]" />
-                        <div className="relative space-y-2">
-                            <h2 className="text-base font-semibold">Predictable Token Flows</h2>
-                            <p className="opacity-80">
-                                Team (6m cliff → 24m linear), Advisors (3m cliff → 12m linear), Marketing
-                                (30% at TGE → 70% monthly from Month 3). No stealth taxes or hidden mints.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="card relative overflow-hidden">
-                        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_90%_at_50%_0%,rgba(16,185,129,0.18),transparent)]" />
-                        <div className="relative space-y-2">
-                            <h2 className="text-base font-semibold">Security-First Engineering</h2>
-                            <p className="opacity-80">
-                                OpenZeppelin patterns, strict access control, guarded launch windows, and a
-                                minimal feature surface to reduce failure modes.
-                            </p>
-                        </div>
-                    </div>
-                </section>
-
-                {/* ───────────────── Allocation Snapshot ───────────────── */}
-                <section className="card relative overflow-hidden">
-                    <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_120%_at_0%_100%,rgba(56,189,248,0.16),transparent)]" />
-                    <div className="relative space-y-5">
-                        <h2 className="text-lg font-semibold">Tokenomics Snapshot</h2>
-                        <div className="grid gap-3 text-xs md:grid-cols-3">
-                            <div className="rounded-xl bg-slate-950/80 border border-slate-800/80 p-3">
-                                <div className="text-[0.68rem] uppercase tracking-wide text-slate-400">Locked Liquidity</div>
-                                <div className="mt-1 text-lg font-semibold text-emerald-400">60%</div>
-                                <p className="mt-1 opacity-75">Locked 14 months (GemPad Locker)</p>
-                            </div>
-
-                            <div className="rounded-xl bg-slate-950/80 border border-slate-800/80 p-3">
-                                <div className="text-[0.68rem] uppercase tracking-wide text-slate-400">Marketing & Growth</div>
-                                <div className="mt-1 text-lg font-semibold text-sky-300">33%</div>
-                                <p className="mt-1 opacity-75">30% TGE, 70% monthly from Month 3</p>
-                            </div>
-
-                            <div className="rounded-xl bg-slate-950/80 border border-slate-800/80 p-3">
-                                <div className="text-[0.68rem] uppercase tracking-wide text-slate-400">Core Team</div>
-                                <div className="mt-1 text-lg font-semibold text-amber-300">7%</div>
-                                <p className="mt-1 opacity-75">6-month cliff, 24-month linear vest</p>
-                            </div>
-                        </div>
-
-                        <div className="rounded-xl border border-slate-800/70 bg-slate-950/60 p-4 text-xs">
-                            <div className="grid gap-3 sm:grid-cols-3">
-                                <div>
-                                    <div className="text-[0.68rem] uppercase tracking-wide text-slate-400">Presale</div>
-                                    <div className="mt-1 font-semibold">10–15% of supply</div>
-                                    <p className="opacity-75 mt-1">
-                                        1 USDT = 40 VLTX (presale) → listing 38 VLTX per USDT (+~5.26% floor)
+                                <div className="space-y-3">
+                                    <h3 className="text-sm font-semibold text-slate-100">
+                                        4.1 Predatory bots &amp; unfair launches
+                                    </h3>
+                                    <p className="text-slate-300">
+                                        Most tokens are born into a mempool full of predators.
+                                        Sniper bots buy and dump in the first few blocks; spam bots
+                                        fake volume and volatility.
+                                    </p>
+                                    <p className="text-slate-300">
+                                        VLTX uses temporary launch guards to cap transaction size,
+                                        limit wallet size, enforce per-address cooldowns, and
+                                        restrict early buys to EOAs during sniper blocks.
                                     </p>
                                 </div>
-                                <div>
-                                    <div className="text-[0.68rem] uppercase tracking-wide text-slate-400">Treasury & Ops</div>
-                                    <div className="mt-1 font-semibold">Allocated from raise</div>
-                                    <p className="opacity-75 mt-1">
-                                        Post-TGE treasury supports listings, partnerships, and ops.
+
+                                <div className="space-y-3">
+                                    <h3 className="text-sm font-semibold text-slate-100">
+                                        4.2 Centralized owner power
+                                    </h3>
+                                    <p className="text-slate-300">
+                                        Before locks, most contracts are effectively centralized:
+                                        owners can change fees, blacklist addresses, or pause
+                                        trading indefinitely.
+                                    </p>
+                                    <p className="text-slate-300">
+                                        VLTX makes these powers explicit and then provides one-way
+                                        locks, so control can only move in one direction:{" "}
+                                        <span className="font-semibold">toward the protocol</span>.
                                     </p>
                                 </div>
-                                <div>
-                                    <div className="text-[0.68rem] uppercase tracking-wide text-slate-400">Governance-Ready</div>
-                                    <div className="mt-1 font-semibold">Timelock / Multisig</div>
-                                    <p className="opacity-75 mt-1">
-                                        Fee cap ≤5% (if enabled later), on-chain events for all changes.
+
+                                <div className="space-y-3">
+                                    <h3 className="text-sm font-semibold text-slate-100">
+                                        4.3 Messy, off-chain vesting
+                                    </h3>
+                                    <p className="text-slate-300">
+                                        Manual vesting leads to early unlocks, forgotten promises,
+                                        and lost trust. VAULTEX replaces spreadsheets with a
+                                        dedicated VestingVault contract and on-chain schedules.
                                     </p>
                                 </div>
-                            </div>
-                        </div>
+                            </section>
+
+                            {/* 5. Principles */}
+                            <section id="principles" className="scroll-mt-28 space-y-4">
+                                <h2 className="text-2xl font-semibold text-slate-50">
+                                    5. Core Design Principles
+                                </h2>
+                                <ul className="list-disc list-inside text-slate-300 space-y-2">
+                                    <li>
+                                        <span className="font-semibold">
+                                            Security first, not last.
+                                        </span>{" "}
+                                        We assume worst-case behavior from markets and bots.
+                                    </li>
+                                    <li>
+                                        <span className="font-semibold">
+                                            Human-friendly, bot-resistant.
+                                        </span>{" "}
+                                        Limits target abusive behavior, not normal users.
+                                    </li>
+                                    <li>
+                                        <span className="font-semibold">Simple &gt; clever.</span>{" "}
+                                        No rebasing or opaque mechanisms that investors can’t
+                                        explain.
+                                    </li>
+                                    <li>
+                                        <span className="font-semibold">One-way governance.</span>{" "}
+                                        Critical powers can be locked forever through governance
+                                        locks.
+                                    </li>
+                                    <li>
+                                        <span className="font-semibold">
+                                            Transparent tokenomics.
+                                        </span>{" "}
+                                        Every major allocation is handled on-chain in the vault.
+                                    </li>
+                                </ul>
+                            </section>
+
+                            {/* 6. Who For */}
+                            <section id="who-for" className="scroll-mt-28 space-y-4">
+                                <h2 className="text-2xl font-semibold text-slate-50">
+                                    6. Who VLTX Is For
+                                </h2>
+                                <div className="grid gap-4 md:grid-cols-2">
+                                    <div className="rounded-xl border border-slate-800/80 bg-slate-950/80 p-4">
+                                        <h3 className="text-sm font-semibold text-amber-300 mb-2">
+                                            Builders
+                                        </h3>
+                                        <ul className="text-sm text-slate-300 space-y-1.5">
+                                            <li>Teams that care about long-term trust.</li>
+                                            <li>
+                                                Projects needing guarded launch plus clean on-chain
+                                                vesting.
+                                            </li>
+                                            <li>
+                                                Builders who understand that strong rules attract better
+                                                capital.
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div className="rounded-xl border border-slate-800/80 bg-slate-950/80 p-4">
+                                        <h3 className="text-sm font-semibold text-amber-300 mb-2">
+                                            Investors &amp; Community
+                                        </h3>
+                                        <ul className="text-sm text-slate-300 space-y-1.5">
+                                            <li>
+                                                Traders tired of surprise tax flips and stealth mints.
+                                            </li>
+                                            <li>
+                                                Holders who want visible locks, vesting, and owner
+                                                limits.
+                                            </li>
+                                            <li>
+                                                Communities who prefer rules over hype-only governance.
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </section>
+
+                            {/* 7. Lifecycle */}
+                            <section id="lifecycle" className="scroll-mt-28 space-y-4">
+                                <h2 className="text-2xl font-semibold text-slate-50">
+                                    7. How VLTX Evolves Over Time
+                                </h2>
+                                <ol className="list-decimal list-inside text-slate-300 space-y-2">
+                                    <li>
+                                        <span className="font-semibold">
+                                            Phase 0 – Guarded Launch.
+                                        </span>{" "}
+                                        Trading enabled with launch limits and 0/0 fees.
+                                    </li>
+                                    <li>
+                                        <span className="font-semibold">
+                                            Phase 1 – Growth &amp; Alignment.
+                                        </span>{" "}
+                                        Liquidity deepens, vesting streams start unlocking, limits
+                                        can be gradually relaxed.
+                                    </li>
+                                    <li>
+                                        <span className="font-semibold">Phase 2 – Hardening.</span>{" "}
+                                        Governance locks are activated; critical powers become
+                                        immutable.
+                                    </li>
+                                    <li>
+                                        <span className="font-semibold">Phase 3 – Ecosystem.</span>{" "}
+                                        VLTX utility expands across tools, apps, and governance
+                                        mechanisms.
+                                    </li>
+                                </ol>
+                            </section>
+
+                            {/* 8. Stance */}
+                            <section id="stance" className="scroll-mt-28 space-y-3 pb-4">
+                                <h2 className="text-2xl font-semibold text-slate-50">
+                                    8. What VAULTEX Stands For
+                                </h2>
+                                <p className="text-slate-300">
+                                    We’re not promising the perfect token. We are trying to build
+                                    a <span className="font-semibold">predictable</span> one.
+                                </p>
+                                <p className="text-slate-300">
+                                    VLTX is our commitment that risk will never be hidden in fine
+                                    print, that power will move toward the contract, and that
+                                    vesting and launch behavior will live on-chain, not only in
+                                    marketing decks.
+                                </p>
+                                <p className="text-slate-300">
+                                    In a market full of experiments, VAULTEX is our experiment in{" "}
+                                    <span className="font-semibold">structured, honest chaos</span>{" "}
+                                    — where speculation is allowed, but exploitation is not the
+                                    business model.
+                                </p>
+                            </section>
+                        </article>
                     </div>
-                </section>
 
-                {/* ───────────────── Safety Stack ───────────────── */}
-                <section className="card relative overflow-hidden">
-                    <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(110%_140%_at_0%_100%,rgba(56,189,248,0.14),transparent)]" />
-                    <div className="relative grid gap-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-start text-sm">
-                        <div className="space-y-2">
-                            <h2 className="text-lg font-semibold">VAULTEX as a Safety-First Stack</h2>
-                            <p className="opacity-80">
-                                VAULTEX is layered like infrastructure: a hardened control plane, a deterministic
-                                token-flow layer, and a growth layer that cannot override base guarantees. Marketing
-                                cannot mint tokens, team wallets cannot bypass vesting, and investors can track
-                                circulating supply in real time.
-                            </p>
-                        </div>
-
-                        {/* vertical timeline */}
-                        <div className="relative">
-                            <div className="pointer-events-none absolute left-[11px] top-1 bottom-1 w-px bg-slate-700/70" />
-                            <div className="space-y-5 pl-6">
-                                <TimelineItem
-                                    dotClass="bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.8)]"
-                                    title="Root · Control Plane"
-                                    subtitle="Security, Ownership & KYC Layer"
-                                    body="Core token, role-based access, pausable launch hooks, KYC registry, and liquidity-lock configuration define what the protocol can and cannot do."
-                                />
-                                <TimelineItem
-                                    dotClass="bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.9)]"
-                                    title="Layer 1 · Token Flow"
-                                    subtitle="Vesting Schedules & Liquidity Locks"
-                                    body="Linear vesting for team/advisors/marketing and long-dated liquidity locks. Every unlocked token has a traceable source."
-                                />
-                                <TimelineItem
-                                    dotClass="bg-indigo-400 shadow-[0_0_12px_rgba(129,140,248,0.9)]"
-                                    title="Layer 2 · Transparency"
-                                    subtitle="DApp, Analytics & Monitoring"
-                                    body="The DApp surfaces vesting timelines, claim history, and supply projections so investors can inspect the system instead of trusting a PDF."
-                                />
-                                <TimelineItem
-                                    dotClass="bg-amber-300 shadow-[0_0_12px_rgba(252,211,77,0.9)]"
-                                    title="Layer 3 · Growth"
-                                    subtitle="Listings, Partnerships, Ecosystem"
-                                    body="Launchpads, DEX/CEX listings, and partner programs live here. They consume lower-layer guarantees; they do not get bypass rights."
-                                />
-                            </div>
-                        </div>
+                    {/* Last updated */}
+                    <div className="mt-4 text-xs text-slate-500">
+                        Last updated{" "}
+                        <span className="font-mono text-slate-400">Nov 2025</span>
                     </div>
-                </section>
-
-                {/* ───────────────── Audit & KYC strip ───────────────── */}
-                <section className="rounded-2xl border border-slate-800/70 bg-slate-950/60 p-5">
-                    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                        <div>
-                            <h2 className="text-base font-semibold">Audit, KYC & Transparency</h2>
-                            <p className="text-sm opacity-80">
-                                We publish all contract addresses, ownership transfers (to multisig/timelock),
-                                vesting vaults, and liquidity-lock proofs. Large claims can be gated by KYC to
-                                support AML expectations and Tier-1 listings.
-                            </p>
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                            <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[0.7rem] text-emerald-300">
-                                On-Chain Proofs
-                            </span>
-                            <span className="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-[0.7rem] text-indigo-300">
-                                Multisig / Timelock
-                            </span>
-                            <span className="rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-[0.7rem] text-sky-300">
-                                Public Registry
-                            </span>
-                        </div>
-                    </div>
-                </section>
-
-                {/* ───────────────── CTA Row ───────────────── */}
-                <section className="card flex flex-col items-start gap-3 text-sm md:flex-row md:items-center md:justify-between">
-                    <div>
-                        <h2 className="text-base font-semibold">Review the Technical Details</h2>
-                        <p className="opacity-80">
-                            Contract layouts, vesting diagrams, and audit references are published as we
-                            approach mainnet. Track updates and verify everything on-chain.
-                        </p>
-                    </div>
-
-                    <div className="flex flex-wrap gap-3">
-                        <a href="/docs" className="btn-primary inline-flex items-center gap-2 text-xs md:text-sm">
-                            <span>Open Documentation</span>
-                        </a>
-                        <a href="/presale" className="btn-outline inline-flex items-center gap-2 text-xs md:text-sm">
-                            <span>View Presale on GemPad</span>
-                        </a>
-                    </div>
-                </section>
-            </div>
-        </main>
-    );
-}
-
-/* ───────────────── Helper: timeline item ───────────────── */
-function TimelineItem({
-    dotClass,
-    title,
-    subtitle,
-    body,
-}: {
-    dotClass: string;
-    title: string;
-    subtitle: string;
-    body: string;
-}) {
-    return (
-        <div className="relative">
-            <div className={`absolute -left-[11px] top-1 h-3 w-3 rounded-full ${dotClass}`} />
-            <div className="rounded-xl bg-slate-950/80 border border-slate-800/80 p-3">
-                <div className="text-[0.68rem] uppercase tracking-wide text-slate-400">{title}</div>
-                <div className="mt-1 text-sm font-semibold text-slate-100">{subtitle}</div>
-                <p className="mt-1 text-xs opacity-80">{body}</p>
+                </main>
             </div>
         </div>
     );

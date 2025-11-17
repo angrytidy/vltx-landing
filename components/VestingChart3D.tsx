@@ -48,7 +48,7 @@ export function VestingChart3D({
     const activeSeg =
         VESTING_SEGMENTS.find((s) => s.id === active) ?? VESTING_SEGMENTS[0];
 
-    // CLICK → ANGLE (0° at top, clockwise) → SEGMENT
+    // CLICK → ANGLE → SEGMENT
     const handleClick = (e: MouseEvent<HTMLDivElement>) => {
         if (!circleRef.current) return;
 
@@ -59,12 +59,11 @@ export function VestingChart3D({
         const dx = e.clientX - cx;
         const dy = e.clientY - cy;
 
-        // angleDeg: 0° = right, 90° = down, 180° = left, 270° = up
         let angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
         angleDeg = (angleDeg + 360) % 360;
 
         // conic-gradient 0° is at TOP, clockwise
-        const gradientAngle = (angleDeg + 90) % 360; // rotate so 0° = top
+        const gradientAngle = (angleDeg + 90) % 360;
         const pct = (gradientAngle / 360) * 100;
 
         let cumulative = 0;
@@ -78,12 +77,21 @@ export function VestingChart3D({
     };
 
     return (
-        <div className="relative mx-auto flex h-72 w-full max-w-md items-center justify-center rounded-3xl bg-gradient-to-b from-slate-950/95 to-slate-950/60 border border-slate-800/80 shadow-[0_24px_70px_rgba(15,23,42,0.95)]">
-            {/* soft under-shadow to fake thickness */}
-            <div className="absolute h-40 w-40 rounded-full bg-slate-900/95 blur-2xl translate-y-7" />
+        <div className="relative mx-auto flex h-80 w-full max-w-lg items-center justify-center">
+            {/* small circular smoke just around the chart */}
+            <div
+                className="
+          pointer-events-none absolute h-64 w-64 rounded-full
+          bg-[radial-gradient(circle_at_0%_0%,rgba(99,102,241,0.35),transparent_55%),radial-gradient(circle_at_100%_10%,rgba(34,197,94,0.35),transparent_60%),radial-gradient(circle_at_50%_110%,rgba(250,204,21,0.28),transparent_70%)]
+          blur-3xl opacity-80
+        "
+            />
 
-            {/* token ring */}
-            <div className="relative h-56 w-56 group">
+            {/* under-shadow to fake depth */}
+            <div className="pointer-events-none absolute h-52 w-52 rounded-full bg-slate-900/95 blur-3xl translate-y-7" />
+
+            {/* === original donut, just a bit bigger === */}
+            <div className="relative h-64 w-64 group">
                 <div
                     ref={circleRef}
                     onClick={handleClick}
@@ -91,9 +99,9 @@ export function VestingChart3D({
             relative h-full w-full cursor-pointer rounded-full
             bg-[conic-gradient(#22c55e_0deg_216deg,#6366f1_216deg_334deg,#facc15_334deg_360deg)]
             shadow-[0_22px_55px_rgba(15,23,42,0.95)]
-            border border-slate-700/80
+            border border-slate-800/40
             transition-transform duration-400 ease-out
-            group-hover:-translate-y-1 group-hover:scale-[1.03]
+            group-hover:-translate-y-1 group-hover:scale-[1.04]
           "
                 >
                     {/* rim highlight + lower shading */}

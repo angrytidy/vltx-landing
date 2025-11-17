@@ -3,11 +3,20 @@
 import { useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 
 const ClientConnect = dynamic(() => import("./ClientConnect"), { ssr: false });
 
+// TODO: update these to your real links
+const TWITTER_URL = "https://twitter.com/your_vltx_account";
+const TELEGRAM_URL = "https://t.me/your_vltx_channel";
+
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  // Only show wallet connect on staking page
+  const showWallet = pathname.startsWith("/vesting");
 
   return (
     <nav className="px-4 pt-3 md:px-6">
@@ -28,15 +37,46 @@ export default function Nav() {
             <Link href="/vesting" className="link px-4">
               Vesting
             </Link>
-            <Link href="/kyc" className="link px-4">
-              KYC
-            </Link>
             <Link href="/presale" className="link px-4">
               Presale
             </Link>
             <Link href="/about" className="link px-4">
               About
             </Link>
+          </div>
+
+          {/* Social icons */}
+          <div className="hidden md:flex items-center gap-2 text-slate-300">
+            <a
+              href={TWITTER_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-700/70 bg-slate-900/60 hover:border-sky-400 hover:text-sky-300 transition-colors"
+              aria-label="Twitter"
+            >
+              {/* X/Twitter icon */}
+              <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+                <path
+                  d="M6 5l5.5 6.6L6.3 19h1.8l4.3-5 3.5 5H18l-5.2-6.9L17.5 5H15.7l-4 4.7L8.6 5H6z"
+                  fill="currentColor"
+                />
+              </svg>
+            </a>
+            <a
+              href={TELEGRAM_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-700/70 bg-slate-900/60 hover:border-sky-400 hover:text-sky-300 transition-colors"
+              aria-label="Telegram"
+            >
+              {/* Telegram icon */}
+              <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+                <path
+                  d="M20.3 4.3L3.7 10.5c-.7.3-.7 1.3.1 1.5l4.1 1.3 1.6 5c.2.7 1.1.8 1.5.2l2.3-3.1 4.1 3c.6.4 1.4.1 1.6-.6l2.3-12c.2-.7-.5-1.3-1.3-1zM9.3 12.9l7-4.3-4.6 5.1-.5 2.5-.8-2.7-1.1-.6z"
+                  fill="currentColor"
+                />
+              </svg>
+            </a>
           </div>
 
           {/* Mobile menu button */}
@@ -47,13 +87,8 @@ export default function Nav() {
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
           >
-            <svg
-              viewBox="0 0 24 24"
-              className="h-4 w-4"
-              aria-hidden="true"
-            >
+            <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
               {open ? (
-                // X icon
                 <path
                   d="M6 6l12 12M18 6L6 18"
                   stroke="currentColor"
@@ -61,7 +96,6 @@ export default function Nav() {
                   strokeLinecap="round"
                 />
               ) : (
-                // Hamburger
                 <path
                   d="M4 7h16M4 12h16M4 17h16"
                   stroke="currentColor"
@@ -72,29 +106,19 @@ export default function Nav() {
             </svg>
           </button>
 
-          {/* Connect button (always visible) */}
-          <ClientConnect />
+          {/* Connect button – staking page only */}
+          {showWallet && <ClientConnect />}
         </div>
       </div>
 
       {/* Mobile dropdown links */}
-      <div
-        className={`mt-3 space-y-1 md:hidden ${open ? "block" : "hidden"
-          }`}
-      >
+      <div className={`mt-3 space-y-1 md:hidden ${open ? "block" : "hidden"}`}>
         <Link
           href="/vesting"
           className="block rounded-lg px-3 py-2 text-sm link"
           onClick={() => setOpen(false)}
         >
           Vesting
-        </Link>
-        <Link
-          href="/kyc"
-          className="block rounded-lg px-3 py-2 text-sm link"
-          onClick={() => setOpen(false)}
-        >
-          KYC
         </Link>
         <Link
           href="/presale"
@@ -110,6 +134,38 @@ export default function Nav() {
         >
           About
         </Link>
+
+        {/* Mobile social links */}
+        <div className="flex items-center gap-2 px-3 pt-2 pb-1">
+          <a
+            href={TWITTER_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-700/70 bg-slate-900/60 text-slate-300 hover:border-sky-400 hover:text-sky-300 transition-colors"
+            aria-label="Twitter"
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+              <path
+                d="M6 5l5.5 6.6L6.3 19h1.8l4.3-5 3.5 5H18l-5.2-6.9L17.5 5H15.7l-4 4.7L8.6 5H6z"
+                fill="currentColor"
+              />
+            </svg>
+          </a>
+          <a
+            href={TELEGRAM_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-700/70 bg-slate-900/60 text-slate-300 hover:border-sky-400 hover:text-sky-300 transition-colors"
+            aria-label="Telegram"
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+              <path
+                d="M20.3 4.3L3.7 10.5c-.7.3-.7 1.3.1 1.5l4.1 1.3 1.6 5c.2.7 1.1.8 1.5.2l2.3-3.1 4.1 3c.6.4 1.4.1 1.6-.6l2.3-12c.2-.7-.5-1.3-1.3-1zM9.3 12.9l7-4.3-4.6 5.1-.5 2.5-.8-2.7-1.1-.6z"
+                fill="currentColor"
+              />
+            </svg>
+          </a>
+        </div>
       </div>
     </nav>
   );
