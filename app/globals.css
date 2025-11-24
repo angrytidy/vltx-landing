@@ -8,17 +8,29 @@
     --text: #f2f6ff;
 }
 
+/* Base layout + colors */
 html,
 body {
+    height: 100%;
     background: var(--bg);
     color: var(--text);
+    margin: 0;
 }
 
+/* RainbowKit root wrapper: make it the flex column layout */
+body>div[data-rk] {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Layout container */
 .container {
     @apply mx-auto px-2 sm:px-3 lg:px-4;
     max-width: 82rem;
 }
 
+/* Cards, buttons, nav links */
 .card {
     @apply bg-[var(--card)] rounded-2xl p-6 shadow-xl;
 }
@@ -39,8 +51,7 @@ body {
     @apply px-3 py-2 rounded-xl hover:bg-brand-900/40;
 }
 
-
-
+/* Animations (unchanged) */
 @keyframes blob {
 
     0%,
@@ -65,7 +76,6 @@ body {
     animation-delay: 2s;
 }
 
-
 @keyframes pieFloat {
 
     0%,
@@ -80,4 +90,18 @@ body {
 
 .animate-pie-float {
     animation: pieFloat 5s ease-in-out infinite;
+}
+
+/* Make main fill available space so footer goes to bottom */
+main.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Footer: make it clearly taller than other cards */
+footer.card {
+    @apply py-12;
+    /* bigger top/bottom padding (3rem) */
+    background: var(--bg);
 }
