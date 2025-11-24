@@ -797,9 +797,8 @@ export function CTASection() {
 
                     <a
                         className="btn-outline inline-flex items-center gap-2"
-                        href="/dapp"
+                        href="/about"
                     >
-                        {/* external link icon */}
                         <svg
                             viewBox="0 0 24 24"
                             className="h-4 w-4"
@@ -814,7 +813,7 @@ export function CTASection() {
                                 fill="currentColor"
                             />
                         </svg>
-                        <span>Open VAULTEX dApp</span>
+                        <span>Docs</span>
                     </a>
                 </div>
 
@@ -919,18 +918,11 @@ export function FAQSection() {
     );
 }
 
-
-
-
-
-
-
-
 export function FooterSection() {
     const year = new Date().getFullYear();
 
     return (
-        <footer className="card mt-10 text-sm">
+        <footer className="card mt-10 text-sm px-48">
             {/* Top row */}
             <motion.div
                 className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between"
@@ -1010,6 +1002,77 @@ export function FooterSection() {
                         Docs
                     </a>
                 </nav>
+            </motion.div>
+
+            {/* Social links */}
+            <motion.div className="mt-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+                <p className="text-[0.7rem] uppercase tracking-[0.25em] opacity-60">
+                    Join the community
+                </p>
+                <div className="flex items-center gap-3">
+                    {/* X */}
+                    <a
+                        href="https://x.com/vaultex" // change to your real handle
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group flex h-9 w-9 items-center justify-center rounded-full border border-slate-700/70 bg-slate-900/60
+                                   hover:border-sky-400 hover:bg-sky-500/10 hover:text-sky-400 transition-colors"
+                        aria-label="VAULTEX on X"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            className="h-4 w-4"
+                            aria-hidden="true"
+                        >
+                            <path
+                                fill="currentColor"
+                                d="M18.9 3H21l-4.6 5.3L21.8 21h-4.3l-3.1-6.2L10.5 21H3.3l4.9-5.7L2.2 3H6.7l2.8 5.5L18.9 3zm-3 15.3h1.2L8.3 4.6H7L15.9 18.3z"
+                            />
+                        </svg>
+                    </a>
+
+                    {/* Telegram */}
+                    <a
+                        href="https://t.me/vaultex" // change to your real link
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group flex h-9 w-9 items-center justify-center rounded-full border border-slate-700/70 bg-slate-900/60
+                                   hover:border-sky-400 hover:bg-sky-500/10 hover:text-sky-400 transition-colors"
+                        aria-label="VAULTEX on Telegram"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            className="h-4 w-4"
+                            aria-hidden="true"
+                        >
+                            <path
+                                fill="currentColor"
+                                d="M21.5 4.2 3.9 11.1c-1.2.5-1.2 1.3-.2 1.6l4.3 1.3 1.6 5c.2.4.1.5.5.5s.5-.2.7-.4l2.3-2.3 4.3 3.2c.8.4 1.3.2 1.5-.7l2.6-12.4c.3-1.2-.5-1.7-1.5-1.3zM9 12.9l8.7-5.4c.4-.3.7 0 .4.2l-7.4 6.7-.4 3.3-1.3-4.8z"
+                            />
+                        </svg>
+                    </a>
+
+                    {/* Discord */}
+                    <a
+                        href="https://discord.gg/vaultex" // change to your real invite
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group flex h-9 w-9 items-center justify-center rounded-full border border-slate-700/70 bg-slate-900/60
+                                   hover:border-sky-400 hover:bg-sky-500/10 hover:text-sky-400 transition-colors"
+                        aria-label="VAULTEX on Discord"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            className="h-4 w-4"
+                            aria-hidden="true"
+                        >
+                            <path
+                                fill="currentColor"
+                                d="M19.9 4.1A18 18 0 0 0 15.8 3l-.2.3c2 .5 3 1.2 3.9 2.1-1.7-.9-3.3-1.5-5-1.7A15.8 15.8 0 0 0 12 3c-1.7 0-3.4.2-5 .7-1 .2-2 .7-3 1.3.9-.9 2-1.6 4-2.1L7.8 3a18 18 0 0 0-4.1 1.1C1.7 7 1 10 1.2 13c0 .1.2.3.4.5 1 1 2.1 1.7 3.3 2.1l.7-1.3c-.4-.2-.8-.4-1.1-.7l.3-.2c2.2 1 4.4 1.5 6.7 1.5s4.5-.5 6.7-1.5l.3.2c-.3.3-.7.5-1.1.7l.7 1.3a9.2 9.2 0 0 0 3.3-2.1c.2-.2.3-.4.4-.5.3-3.2-.4-6.1-2.2-8.9zM9.3 13.6c-.8 0-1.5-.7-1.5-1.6 0-.8.7-1.5 1.5-1.5.9 0 1.5.7 1.5 1.5 0 .9-.6 1.6-1.5 1.6zm5.4 0c-.8 0-1.5-.7-1.5-1.6 0-.8.7-1.5 1.5-1.5.9 0 1.5.7 1.5 1.5 0 .9-.6 1.6-1.5 1.6z"
+                            />
+                        </svg>
+                    </a>
+                </div>
             </motion.div>
 
             {/* Bottom line */}
