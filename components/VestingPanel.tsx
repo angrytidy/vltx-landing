@@ -189,7 +189,7 @@ export default function VestingPanel() {
             </p>
           </div>
 
-          <div className="flex flex-col items-end gap-1 text-xs">
+          {/* <div className="flex flex-col items-end gap-1 text-xs">
             <span className="inline-flex items-center rounded-full bg-blue-500/10 px-2 py-1 text-[11px] font-medium text-blue-300 border border-blue-500/30">
               BSC Testnet · VestingVault
             </span>
@@ -198,7 +198,7 @@ export default function VestingPanel() {
                 {address}
               </span>
             )}
-          </div>
+          </div> */}
         </div>
 
         {/* States: not connected / loading / no schedule */}

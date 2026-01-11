@@ -2,6 +2,7 @@
 import {
   OverviewSection,
   WhySection,
+  VideoSection,
   TokenomicsSection,
   RoadmapSection,
   TrustSection,
@@ -15,6 +16,7 @@ export default function Page() {
     <div className="space-y-16 pt-20">
       <OverviewSection />
       <WhySection />
+      <VideoSection />
       <TokenomicsSection />
       <RoadmapSection />
       <TrustSection />

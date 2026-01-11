@@ -27,5 +27,5 @@ Replace files in `abis/` with your compiled ABIs. The components expect:
 - **KYCRegistry**: `isKYC(address) -> bool` *(rename in ABI if your view is `kyc(address)`) *
 ## Notes
 - Make sure the vault holds enough tokens before claiming.
-- Presale tab is a countdown + external link. Swap in the real GemPad URL when ready.
+- Presale tab is a countdown + external link. Swap in the real PinkSale URL when ready.
 - To add a **Rewards** tab later, create `app/rewards/page.tsx` and a component in `components/`.

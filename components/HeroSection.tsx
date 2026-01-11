@@ -9,7 +9,8 @@ import {
     type SegmentId,
 } from "@/components/VestingChart3D";
 import Link from "next/link";
-import boy_character from "../public/ChatGPT Image Nov 16, 2025, 05_00_39 PM.png"
+
+const PinkSaleUrl = "";
 
 const faqItemVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -28,7 +29,7 @@ const answerVariants = {
 const FAQ_ITEMS = [
     {
         q: "How does the VLTX presale work?",
-        a: "VLTX launches on Binance Smart Chain via GemPad. Contributions are made in BNB, and raised funds seed and lock liquidity. Tokens are distributed after the presale ends and liquidity is added.",
+        a: "VLTX launches on Binance Smart Chain via PinkSale. Contributions are made in BNB, and raised funds seed and lock liquidity. Tokens are distributed after the presale ends and liquidity is added.",
     },
     {
         q: "How does vesting work?",
@@ -52,20 +53,20 @@ const FAQ_ITEMS = [
     },
 ];
 const chartVariants = {
-    hidden: { opacity: 0, y: 30, scale: 0.95 },
+    hidden: { opacity: 0, y: 32, scale: 0.96 },
     visible: {
         opacity: 1,
         y: 0,
         scale: 1,
-        transition: { duration: 0.55, ease: "easeOut" },
+        transition: { duration: 0.5, ease: "easeOut" },
     },
 };
 const legendItemVariants = {
-    hidden: { opacity: 0, x: 24 },
+    hidden: { opacity: 0, x: 16 },
     visible: (i: number) => ({
         opacity: 1,
         x: 0,
-        transition: { duration: 0.4, delay: 0.15 + i * 0.06, ease: "easeOut" },
+        transition: { delay: 0.06 * i, duration: 0.35 },
     }),
 };
 const cardVariants = {
@@ -73,10 +74,9 @@ const cardVariants = {
     visible: (i: number) => ({
         opacity: 1,
         y: 0,
-        transition: { duration: 0.45, delay: i * 0.05, ease: "easeOut" },
+        transition: { delay: 0.08 * i, duration: 0.4 },
     }),
 };
-
 
 const trustCardVariants = {
     hidden: { opacity: 0, y: 24 },
@@ -87,18 +87,14 @@ const trustCardVariants = {
     }),
 };
 
-
 const footerVariants = {
-    hidden: { opacity: 0, y: 16 },
+    hidden: { opacity: 0, y: 8 },
     visible: {
-        opacity: 0.8,
+        opacity: 1,
         y: 0,
-        transition: { duration: 0.45, delay: 0.2, ease: "easeOut" },
+        transition: { delay: 0.25, duration: 0.35 },
     },
 };
-
-
-
 
 const footerTopVariants = {
     hidden: { opacity: 0, y: 24 },
@@ -118,62 +114,121 @@ const footerBottomVariants = {
     },
 };
 
+const airdropHeaderVariants = {
+    hidden: { opacity: 0, y: 28 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.55, ease: "easeOut" },
+    },
+};
+
+const airdropHighlightVariants = {
+    hidden: { opacity: 0, scale: 0.9 },
+    visible: {
+        opacity: 1,
+        scale: 1,
+        transition: { duration: 0.4, ease: "easeOut" },
+    },
+};
+
+const airdropStepVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: (i: number) => ({
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.4, delay: i * 0.08, ease: "easeOut" },
+    }),
+};
+
+const roadmapCardVariants = {
+    hidden: { opacity: 0, y: 24 },
+    visible: (i: number) => ({
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.45, delay: i * 0.07, ease: "easeOut" },
+    }),
+};
 
 export function OverviewSection() {
     return (
-        <div className="space-y-2">
-            <div>
-                <h2 className="text-2xl font-bold mb-3 text-center">
-                    What is VAULTEX?
+        <div className="space-y-6">
+            {/* Header */}
+            <div className="text-center">
+                {/* Animated badge */}
+                <div
+                    className="
+            inline-flex items-center gap-2
+            rounded-full border border-sky-500/30 bg-sky-500/5
+            px-4 py-1.5
+            text-[11px] font-medium uppercase tracking-[0.25em]
+            text-sky-300/90
+            animate-pulse
+          "
+                >
+                    <span className="h-1.5 w-1.5 rounded-full bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.9)]" />
+                    <span>Secure · KYC · Anti-Bot</span>
+                </div>
+
+                {/* Main headline */}
+                <h2 className="mt-4 text-7xl md:text-7xl font-semibold tracking-tight">
+                    <span className="bg-gradient-to-r from-sky-400 via-blue-300 to-emerald-300 bg-clip-text text-transparent">
+                        The next generation of digital asset security
+                    </span>
                 </h2>
+
             </div>
 
-            <div className="flex flex-col lg:flex-row gap-10 pt-10">
-                <div className="w-full lg:w-1/2 text-center pt-12">
-
+            {/* Body */}
+            <div className="flex flex-col lg:flex-row gap-10 pt-16">
+                <div className="w-full lg:w-1/2 text-center lg:text-left pt-6">
                     <p className="opacity-80 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                        VAULTEX is a next-generation digital asset engineered to hard-code trust, transparency,
-                        and sustainable long-term growth into decentralized finance.
+                        VAULTEX is a next-generation digital asset engineered to hard-code
+                        trust, transparency, and sustainable long-term growth into
+                        decentralized finance.
                     </p>
-                    <p className="mt-2 opacity-80 max-w-xl mx-auto lg:mx-0">
-                        With 0% fees at launch, deep liquidity locking, verifiable KYC
-                        and audit protection, and
-                        advanced anti-bot defense, VAULTEX makes real value something securely stored,
-                        transparently managed, and built to last.
+                    <p className="mt-2 opacity-80 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        With 0% fees at launch, deep liquidity locking, verifiable KYC and
+                        audit protection, and advanced anti-bot defense, VAULTEX makes real
+                        value something securely stored, transparently managed, and built to
+                        last.
                     </p>
 
-                    <div className="mt-8 gap-3">
+                    {/* CTAs */}
+                    <div className="mt-8 flex flex-wrap justify-center lg:justify-start gap-3">
                         {/* Primary CTA – Presale */}
                         <Link
-                            href="/presale"  // change to your actual presale route if different
+                            href={PinkSaleUrl}
+                            target="_blank"
+                            rel="noreferrer"
                             className="
-          inline-flex items-center justify-center
-          rounded-full px-7 py-2.5 text-sm font-semibold
-          bg-gradient-to-r from-blue-500 to-sky-400
-          text-white shadow-[0_0_25px_rgba(56,189,248,0.45)]
-          hover:shadow-[0_0_40px_rgba(56,189,248,0.8)]
-          hover:from-blue-400 hover:to-sky-300
-          transition-all duration-200
-          border border-white/10 mr-10
-        "
+    inline-flex items-center justify-center
+    rounded-full px-7 py-2.5 text-sm font-semibold
+    bg-gradient-to-r from-blue-500 to-sky-400
+    text-white shadow-[0_0_25px_rgba(56,189,248,0.45)]
+    hover:shadow-[0_0_40px_rgba(56,189,248,0.8)]
+    hover:from-blue-400 hover:to-sky-300
+    transition-all duration-200
+    border border-white/10
+  "
                         >
-                            Enter Presale DApp
+                            Open Presale on PinkSale
                         </Link>
 
                         {/* Secondary CTA – About */}
                         <Link
                             href="/about"
                             className="
-          inline-flex items-center justify-center
-          rounded-full px-7 py-2.5 text-sm font-semibold
-          border border-slate-500/60
-          text-slate-100/90
-          bg-slate-900/40
-          hover:bg-slate-800/70 hover:border-slate-300/70
-          transition-all duration-200
-        "
+                inline-flex items-center justify-center
+                rounded-full px-7 py-2.5 text-sm font-semibold
+                border border-slate-500/60
+                text-slate-100/90
+                bg-slate-900/40
+                hover:bg-slate-800/70 hover:border-slate-300/70
+                transition-all duration-200
+              "
                         >
-                            Read More
+                            Learn more about VAULTEX
                         </Link>
                     </div>
                 </div>
@@ -182,11 +237,264 @@ export function OverviewSection() {
                     <HeroSection />
                 </div>
             </div>
-
         </div>
     );
 }
 
+export function VideoSection() {
+    return (
+        <section id="video" className="card relative overflow-hidden space-y-7">
+            {/* soft background glow */}
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_120%_at_10%_0%,rgba(56,189,248,0.25),transparent_55%),radial-gradient(70%_100%_at_90%_100%,rgba(52,211,153,0.25),transparent_55%)]" />
+
+            {/* Heading */}
+            <motion.div
+                className="relative group flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+            >
+                <div>
+                    <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/40 bg-slate-950/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-sky-300">
+                        <span className="h-1.5 w-1.5 rounded-full bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.9)]" />
+                        Project Walkthrough
+                    </div>
+
+                    <h2 className="mt-3 relative text-2xl font-bold tracking-tight text-slate-50 transition-colors duration-300 group-hover:text-sky-100">
+                        Watch How VAULTEX Works
+                        <span
+                            className="pointer-events-none absolute -bottom-1 left-0 h-[2px] w-0 
+                            bg-gradient-to-r from-sky-400 via-emerald-400 to-sky-500
+                            transition-all duration-300 group-hover:w-full"
+                        />
+                    </h2>
+                </div>
+
+                <span className="text-xs uppercase tracking-[0.18em] text-slate-400 group-hover:text-sky-300 transition-colors">
+                    Real product · Real flow · No hype
+                </span>
+            </motion.div>
+
+            {/* Body */}
+            <motion.div
+                className="relative grid gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] items-start"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{ duration: 0.7, ease: "easeOut" }}
+            >
+                {/* Video */}
+                <div className="relative overflow-hidden rounded-2xl border border-slate-800/80 bg-black shadow-[0_20px_50px_rgba(15,23,42,0.8)]">
+                    <div className="relative aspect-video">
+                        <iframe
+                            src="https://www.youtube.com/embed/30t03vQQtGI?rel=0&modestbranding=1"
+                            title="VAULTEX Project Overview"
+                            className="absolute inset-0 h-full w-full"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                        />
+                    </div>
+                </div>
+
+                {/* Description */}
+                <div className="space-y-3 text-sm">
+                    <p className="opacity-85">
+                        This short walkthrough explains the core idea behind{" "}
+                        <span className="font-semibold text-sky-300">VAULTEX</span>, how the platform
+                        is structured, and how users interact with the ecosystem from day one.
+                    </p>
+
+                    <p className="opacity-80">
+                        We focus on transparency, real utility, and a clean user flow — no confusing
+                        mechanics, no artificial hype loops.
+                    </p>
+
+                    <p className="text-xs opacity-60">
+                        All visuals and flows shown are from the real product. No mockups or
+                        conceptual demos.
+                    </p>
+                </div>
+            </motion.div>
+
+            {/* CTA row */}
+            <motion.div
+                className="relative mt-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+            >
+                <div className="text-xs sm:text-sm opacity-75">
+                    Prefer reading or exploring deeper? Continue with the docs or ecosystem overview.
+                </div>
+
+                <div className="flex flex-wrap gap-2 sm:justify-end">
+                    <Link
+                        href="/docs"
+                        className="inline-flex items-center justify-center rounded-full px-6 py-2 text-xs sm:text-sm font-semibold
+                        bg-gradient-to-r from-sky-500 to-emerald-400 text-slate-950
+                        shadow-[0_0_24px_rgba(56,189,248,0.6)]
+                        hover:from-sky-400 hover:to-emerald-300 hover:shadow-[0_0_34px_rgba(56,189,248,0.9)]
+                        transition-all duration-200"
+                    >
+                        Explore Documentation
+                    </Link>
+
+                    <Link
+                        href="/airdrop"
+                        className="inline-flex items-center justify-center rounded-full px-6 py-2 text-xs sm:text-sm font-semibold
+                        border border-slate-600/80 bg-slate-950/70 text-slate-100
+                        hover:border-sky-400 hover:text-sky-200 hover:bg-slate-900
+                        transition-all duration-200"
+                    >
+                        Join the Community
+                    </Link>
+                </div>
+            </motion.div>
+        </section>
+    );
+}
+// export function AirdropSection() {
+//     return (
+//         <section id="airdrop" className="card relative overflow-hidden space-y-7">
+//             {/* soft background glow */}
+//             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_120%_at_10%_0%,rgba(56,189,248,0.25),transparent_55%),radial-gradient(70%_100%_at_90%_100%,rgba(52,211,153,0.25),transparent_55%)]" />
+
+//             {/* Heading */}
+//             <motion.div
+//                 className="relative group flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between"
+//                 initial="hidden"
+//                 whileInView="visible"
+//                 viewport={{ once: true, amount: 0.4 }}
+//                 variants={airdropHeaderVariants}
+//             >
+//                 <div>
+//                     <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-slate-950/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-emerald-300">
+//                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
+//                         VLTX Community Airdrop
+//                     </div>
+//                     <h2 className="mt-3 relative text-2xl font-bold tracking-tight text-slate-50 transition-colors duration-300 group-hover:text-sky-100">
+//                         Join the Early Community, Earn VLTX
+//                         <span
+//                             className="pointer-events-none absolute -bottom-1 left-0 h-[2px] w-0 
+//                 bg-gradient-to-r from-sky-400 via-emerald-400 to-sky-500
+//                 transition-all duration-300 group-hover:w-full"
+//                         />
+//                     </h2>
+//                 </div>
+
+//                 <span className="text-xs uppercase tracking-[0.18em] text-slate-400 transition-colors duration-300 group-hover:text-sky-300">
+//                     Powered by Galxe quests · Human-first, not bot-first
+//                 </span>
+//             </motion.div>
+
+//             {/* Body grid */}
+//             <motion.div
+//                 className="relative grid gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] items-start"
+//                 initial="hidden"
+//                 whileInView="visible"
+//                 viewport={{ once: true, amount: 0.35 }}
+//             >
+//                 {/* Left – explanation */}
+//                 <motion.div variants={airdropHighlightVariants} className="space-y-3 text-sm">
+//                     <p className="opacity-85">
+//                         VLTX reserves{" "}
+//                         <span className="font-semibold text-emerald-300">3% of total supply</span> to
+//                         reward the first real community members who help us grow before and around the
+//                         presale. No random bot farm, no fake volume — just verifiable humans.
+//                     </p>
+//                     <p className="opacity-80">
+//                         Phase 1 is managed entirely via{" "}
+//                         <span className="font-semibold">Galxe quests</span>: follow on X, join the
+//                         official Telegram, and complete simple tasks. Eligible wallets will be
+//                         snapshotted and included in the initial community airdrop plan.
+//                     </p>
+//                     <p className="text-xs opacity-60">
+//                         Full details, snapshots, and distribution rules are documented in the VAULTEX
+//                         docs and will be announced on all official channels before any tokens are
+//                         sent.
+//                     </p>
+//                 </motion.div>
+
+//                 {/* Right – mini stats / bullets */}
+//                 <motion.div
+//                     className="grid gap-3 text-xs sm:text-sm"
+//                     initial="hidden"
+//                     whileInView="visible"
+//                     viewport={{ once: true, amount: 0.35 }}
+//                 >
+//                     <motion.div
+//                         custom={0}
+//                         variants={airdropStepVariants}
+//                         className="rounded-xl border border-slate-800/80 bg-slate-950/85 p-4 shadow-[0_10px_30px_rgba(15,23,42,0.7)]"
+//                     >
+//                         <div className="text-[0.7rem] uppercase tracking-wide text-slate-400">
+//                             What you do
+//                         </div>
+//                         <ul className="mt-1 space-y-1.5 opacity-85 list-disc list-inside">
+//                             <li>Complete VLTX quests on Galxe</li>
+//                             <li>Follow VAULTEX on X &amp; join Telegram</li>
+//                             <li>Stay in the community through presale</li>
+//                         </ul>
+//                     </motion.div>
+
+//                     <motion.div
+//                         custom={1}
+//                         variants={airdropStepVariants}
+//                         className="rounded-xl border border-slate-800/80 bg-slate-950/85 p-4 shadow-[0_10px_30px_rgba(15,23,42,0.7)]"
+//                     >
+//                         <div className="text-[0.7rem] uppercase tracking-wide text-slate-400">
+//                             What you get
+//                         </div>
+//                         <ul className="mt-1 space-y-1.5 opacity-85 list-disc list-inside">
+//                             <li>Eligibility for the initial community airdrop</li>
+//                             <li>Priority for future quests and rewards</li>
+//                             <li>First-in exposure to the VAULTEX ecosystem</li>
+//                         </ul>
+//                     </motion.div>
+//                 </motion.div>
+//             </motion.div>
+
+//             {/* CTA row */}
+//             <motion.div
+//                 className="relative mt-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+//                 initial="hidden"
+//                 whileInView="visible"
+//                 viewport={{ once: true, amount: 0.4 }}
+//                 variants={footerTopVariants}
+//             >
+//                 <div className="text-xs sm:text-sm opacity-75">
+//                     Start with the VLTX Airdrop Hub and follow the steps there. Only interact with
+//                     links from this website or our official X and Telegram.
+//                 </div>
+
+//                 <div className="flex flex-wrap gap-2 sm:justify-end">
+//                     <Link
+//                         href="/airdrop"
+//                         className="inline-flex items-center justify-center rounded-full px-6 py-2 text-xs sm:text-sm font-semibold
+//                        bg-gradient-to-r from-sky-500 to-emerald-400 text-slate-950
+//                        shadow-[0_0_24px_rgba(56,189,248,0.6)]
+//                        hover:from-sky-400 hover:to-emerald-300 hover:shadow-[0_0_34px_rgba(56,189,248,0.9)]
+//                        transition-all duration-200"
+//                     >
+//                         Open Airdrop Hub
+//                     </Link>
+
+//                     <Link
+//                         href="/docs#airdrop"
+//                         className="inline-flex items-center justify-center rounded-full px-6 py-2 text-xs sm:text-sm font-semibold
+//                        border border-slate-600/80 bg-slate-950/70 text-slate-100
+//                        hover:border-sky-400 hover:text-sky-200 hover:bg-slate-900
+//                        transition-all duration-200"
+//                     >
+//                         Read Airdrop Docs
+//                     </Link>
+//                 </div>
+//             </motion.div>
+//         </section>
+//     );
+// }
 export function WhySection() {
     return (
         <section className="grid gap-4 md:grid-cols-3">
@@ -314,14 +622,13 @@ export function WhySection() {
     );
 }
 
-
 export function TokenomicsSection() {
     const [active, setActive] = useState<SegmentId>("locked");
     const activeSeg =
         VESTING_SEGMENTS.find((s) => s.id === active) ?? VESTING_SEGMENTS[0];
 
     return (
-        <section className="card space-y-10 mt-48">
+        <section className="card mt-48 space-y-10">
             {/* Heading */}
             <motion.div
                 className="group flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between"
@@ -353,7 +660,7 @@ export function TokenomicsSection() {
                 <motion.div
                     custom={0}
                     variants={cardVariants}
-                    className="group rounded-xl bg-gradient-to-br from-slate-900/80 to-slate-950/90 border border-slate-800/80 p-4
+                    className="group rounded-xl border border-slate-800/80 bg-gradient-to-br from-slate-900/80 to-slate-950/90 p-4
                      shadow-[0_12px_40px_rgba(15,23,42,0.6)]
                      transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/70 hover:shadow-[0_18px_55px_rgba(56,189,248,0.35)]"
                 >
@@ -366,7 +673,7 @@ export function TokenomicsSection() {
                 <motion.div
                     custom={1}
                     variants={cardVariants}
-                    className="group rounded-xl bg-gradient-to-br from-slate-900/80 to-slate-950/90 border border-slate-800/80 p-4
+                    className="group rounded-xl border border-slate-800/80 bg-gradient-to-br from-slate-900/80 to-slate-950/90 p-4
                      shadow-[0_12px_40px_rgba(15,23,42,0.6)]
                      transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/70 hover:shadow-[0_18px_55px_rgba(56,189,248,0.35)]"
                 >
@@ -382,7 +689,7 @@ export function TokenomicsSection() {
                 <motion.div
                     custom={2}
                     variants={cardVariants}
-                    className="group rounded-xl bg-gradient-to-br from-slate-900/80 to-slate-950/90 border border-slate-800/80 p-4
+                    className="group rounded-xl border border-slate-800/80 bg-gradient-to-br from-slate-900/80 to-slate-950/90 p-4
                      shadow-[0_12px_40px_rgba(15,23,42,0.6)]
                      transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/70 hover:shadow-[0_18px_55px_rgba(56,189,248,0.35)]"
                 >
@@ -397,14 +704,14 @@ export function TokenomicsSection() {
                 <motion.div
                     custom={3}
                     variants={cardVariants}
-                    className="group rounded-xl bg-gradient-to-br from-slate-900/80 to-slate-950/90 border border-slate-800/80 p-4
+                    className="group rounded-xl border border-slate-800/80 bg-gradient-to-br from-slate-900/80 to-slate-950/90 p-4
                      shadow-[0_12px_40px_rgba(15,23,42,0.6)]
                      transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/70 hover:shadow-[0_18px_55px_rgba(56,189,248,0.35)]"
                 >
                     <div className="text-[0.7rem] uppercase tracking-wide text-slate-400">
                         Presale Platform
                     </div>
-                    <div className="mt-1 text-lg font-semibold">GemPad</div>
+                    <div className="mt-1 text-lg font-semibold">PinkSale</div>
                     <div className="mt-1 text-xs text-sky-400 group-hover:text-sky-300">
                         Whitelist-only access
                     </div>
@@ -418,14 +725,14 @@ export function TokenomicsSection() {
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.35 }}
             >
-                <div className="grid gap-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.2fr)] items-center">
+                <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.2fr)]">
                     {/* 3D pie */}
                     <motion.div variants={chartVariants}>
                         <VestingChart3D active={active} onChangeActive={setActive} />
                     </motion.div>
 
                     {/* legend cards */}
-                    <div className="space-y-3 text-xs sm:text-sm justify-center px-16">
+                    <div className="space-y-3 px-0 text-xs sm:text-sm sm:px-4 lg:px-8">
                         {VESTING_SEGMENTS.map((seg, index) => {
                             const isActive = seg.id === active;
                             return (
@@ -470,25 +777,16 @@ export function TokenomicsSection() {
                 {/* footer text */}
                 <motion.p
                     variants={footerVariants}
-                    className="mt-1 text-[0.7rem] sm:text-xs text-slate-400"
+                    className="text-center mt-1 text-[0.7rem] text-slate-400 sm:text-xs"
                 >
-                    All allocation breakdowns, vesting schedules, and designated wallets
-                    are fully transparent on-chain and can be verified at any time inside
-                    the VAULTEX dApp.
+                    All allocations, vesting schedules, and designated wallets are
+                    transparently published on-chain and can be verified at any time
+                    inside the VAULTEX dApp.
                 </motion.p>
             </motion.div>
         </section>
     );
 }
-
-const roadmapCardVariants = {
-    hidden: { opacity: 0, y: 24 },
-    visible: (i: number) => ({
-        opacity: 1,
-        y: 0,
-        transition: { duration: 0.45, delay: i * 0.07, ease: "easeOut" },
-    }),
-};
 
 export function RoadmapSection() {
     return (
@@ -508,6 +806,7 @@ export function RoadmapSection() {
                        bg-gradient-to-r from-sky-400 via-emerald-400 to-sky-500
                        transition-all duration-300 group-hover:w-full"
                     />
+
                 </h2>
                 <span className="text-xs uppercase tracking-[0.18em] text-slate-400 transition-colors duration-300 group-hover:text-sky-300">
                     Fair launch · Anti-bot · Investor-first
@@ -537,7 +836,7 @@ export function RoadmapSection() {
                         Launch &amp; Fair Presale
                     </div>
                     <ul className="space-y-1 list-disc list-inside opacity-85">
-                        <li>GemPad presale &amp; liquidity setup</li>
+                        <li>PinkSale presale &amp; liquidity setup</li>
                         <li>60% liquidity locked for long-term price protection</li>
                         <li>Strong anti-bot guards for a human-first launch</li>
                     </ul>
@@ -560,7 +859,7 @@ export function RoadmapSection() {
                     </div>
                     <ul className="space-y-1 list-disc list-inside opacity-85">
                         <li>Vesting claims live on mainnet (team &amp; marketing)</li>
-                        <li>33% allocation reserved for long-term marketing &amp; growth</li>
+                        <li>20% allocation reserved for long-term marketing &amp; growth</li>
                         <li>Ongoing content, KOLs, and community-driven campaigns</li>
                     </ul>
                 </motion.div>
@@ -740,6 +1039,7 @@ export function TrustSection() {
         </section>
     );
 }
+
 export function CTASection() {
     return (
         <section className="card relative overflow-hidden text-center">
@@ -792,7 +1092,7 @@ export function CTASection() {
                                 fill="#020617"
                             />
                         </svg>
-                        <span>Open GemPad Presale</span>
+                        <span>Open PinkSale Presale</span>
                     </a>
 
                     <a
@@ -818,7 +1118,7 @@ export function CTASection() {
                 </div>
 
                 <p className="mt-3 text-xs opacity-60">
-                    Presale is hosted on GemPad. Always double-check URLs and contract
+                    Presale is hosted on PinkSale. Always double-check URLs and contract
                     addresses before connecting your wallet.
                 </p>
             </div>
@@ -972,29 +1272,29 @@ export function FooterSection() {
                         Overview
                     </a>
                     <a
-                        href="#tokenomics"
+                        href="/vesting"
                         className="opacity-80 hover:opacity-100 hover:text-sky-400 transition-colors"
                     >
-                        Tokenomics
+                        Vesting
                     </a>
                     <a
-                        href="#roadmap"
+                        href="/airdrop"
                         className="opacity-80 hover:opacity-100 hover:text-sky-400 transition-colors"
                     >
-                        Roadmap
+                        Airdrop
                     </a>
                     <a
                         href="/presale"
                         className="opacity-80 hover:opacity-100 hover:text-sky-400 transition-colors"
                     >
-                        GemPad Presale
+                        PinkSale Presale
                     </a>
-                    <a
+                    {/* <a
                         href="/dapp"
                         className="opacity-80 hover:opacity-100 hover:text-sky-400 transition-colors"
                     >
                         VAULTEX dApp
-                    </a>
+                    </a> */}
                     <a
                         href="/docs"
                         className="opacity-80 hover:opacity-100 hover:text-sky-400 transition-colors"
@@ -1012,7 +1312,7 @@ export function FooterSection() {
                 <div className="flex items-center gap-3">
                     {/* X */}
                     <a
-                        href="https://x.com/vaultex" // change to your real handle
+                        href="https://x.com/Vaultex__"
                         target="_blank"
                         rel="noreferrer"
                         className="group flex h-9 w-9 items-center justify-center rounded-full border border-slate-700/70 bg-slate-900/60
@@ -1096,3 +1396,4 @@ export function FooterSection() {
         </footer>
     );
 }
+

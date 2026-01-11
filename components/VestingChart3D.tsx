@@ -2,7 +2,12 @@
 
 import { MouseEvent, useRef } from "react";
 
-export type SegmentId = "locked" | "marketing" | "team";
+export type SegmentId =
+    | "locked"
+    | "marketing"
+    | "team"
+    | "airdrop"
+    | "ecosystem";
 
 export const VESTING_SEGMENTS: {
     id: SegmentId;
@@ -16,12 +21,12 @@ export const VESTING_SEGMENTS: {
             label: "Locked Liquidity",
             value: 60,
             color: "#22c55e",
-            description: "~60% locked for 14 months to protect price discovery.",
+            description: "60% locked for 14 months to protect price discovery.",
         },
         {
             id: "marketing",
             label: "Marketing",
-            value: 33,
+            value: 20,
             color: "#6366f1",
             description:
                 "3-month cliff, then 18-month linear unlock for campaigns and partnerships.",
@@ -32,7 +37,23 @@ export const VESTING_SEGMENTS: {
             value: 7,
             color: "#facc15",
             description:
-                "7-month linear unlock to align incentives with long-term delivery.",
+                "Vested allocation to align incentives with long-term delivery.",
+        },
+        {
+            id: "airdrop",
+            label: "Community Airdrop",
+            value: 3,
+            color: "#ec4899",
+            description:
+                "Quests, early supporters, and launch campaigns to reward the community.",
+        },
+        {
+            id: "ecosystem",
+            label: "Ecosystem & Partnerships",
+            value: 10,
+            color: "#06b6d4",
+            description:
+                "Listings, strategic partners, and ecosystem growth incentives.",
         },
     ];
 
@@ -55,6 +76,7 @@ export function VestingChart3D({
         const rect = circleRef.current.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
+
 
         const dx = e.clientX - cx;
         const dy = e.clientY - cy;
@@ -90,14 +112,14 @@ export function VestingChart3D({
             {/* under-shadow to fake depth */}
             <div className="pointer-events-none absolute h-52 w-52 rounded-full bg-slate-900/95 blur-3xl translate-y-7" />
 
-            {/* === original donut, just a bit bigger === */}
+            {/* === donut === */}
             <div className="relative h-64 w-64 group">
                 <div
                     ref={circleRef}
                     onClick={handleClick}
                     className="
             relative h-full w-full cursor-pointer rounded-full
-            bg-[conic-gradient(#22c55e_0deg_216deg,#6366f1_216deg_334deg,#facc15_334deg_360deg)]
+            bg-[conic-gradient(#22c55e_0deg_216deg,#6366f1_216deg_288deg,#facc15_288deg_313.2deg,#ec4899_313.2deg_324deg,#06b6d4_324deg_360deg)]
             shadow-[0_22px_55px_rgba(15,23,42,0.95)]
             border border-slate-800/40
             transition-transform duration-400 ease-out
